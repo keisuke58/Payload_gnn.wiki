@@ -1,6 +1,7 @@
 # Dataset Format: データセット仕様
 
-> **関連**: [Dataset-Comparison](Dataset-Comparison) — 欠陥あり vs 欠陥なし の可視化・比較統計
+> **関連**: [Dataset-Comparison](Dataset-Comparison) — 欠陥あり vs 欠陥なし の可視化・比較統計  
+> **欠陥生成**: [Defect-Generation-and-Labeling](Defect-Generation-and-Labeling) — 欠陥パラメータと defect_label 付与ルール
 
 ## 1. CSV フォーマット（FEM出力）
 
