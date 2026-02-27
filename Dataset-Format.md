@@ -1,5 +1,7 @@
 # Dataset Format: データセット仕様
 
+> **関連**: [Dataset-Comparison](Dataset-Comparison) — 欠陥あり vs 欠陥なし の可視化・比較統計
+
 ## 1. CSV フォーマット（FEM出力）
 
 ### nodes.csv
