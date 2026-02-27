@@ -14,23 +14,26 @@ FEM データ生成 → グラフ変換 →  GNN モデル開発 → 実験的�
 
 ### 1.1 健全モデル
 - [x] Shell-Solid-Shell サンドイッチモデル構築
-- [x] CFRP T300/914 + Al-Honeycomb 材料定義
-- [x] 準等方性積層 [45/0/-45/90]s
-- [x] 境界条件（下端固定 + 軸圧縮 + 外圧 30kPa）
+- [x] CFRP T1000G + Al-5052 Honeycomb 材料定義
+- [x] 準等方性積層 [45/0/-45/90]s (8ply, 1.0mm)
+- [x] 境界条件（下端固定 + **対称BC θ=0°/60° Uθ=0** + 外圧 50kPa）
 - [x] 温度依存弾性率テーブル
 - [x] 熱解析統合（CoupledTempDisplacement + 温度場）
 - [x] CSV出力関数（temperature, thermal_smises 含む）
-- [ ] メッシュ収束性検証（80mm → 40mm → 20mm）
+- [x] **ODB 3D可視化 + H3仕様バリデーション（14/14 PASS）** → [[FEM-Visualization]]
+- [ ] メッシュ収束性検証（50mm → 25mm → 12mm）
 
 ### 1.2 欠陥導入
-- [ ] Skin-Core Disbond（Tie constraint 部分除去）
+- [x] **Skin-Core Disbond（Tie constraint 部分除去 + Contact）** — CLI対応済み
+- [x] **コアジオメトリ分割（DatumPlane パーティショニング）**
 - [ ] Impact Damage（局所的剛性低下）
 - [ ] パラメータ LHS サンプリング（位置, サイズ, 形状）
 - [ ] バッチ解析スクリプト（N=500~1000 サンプル目標）
 
 ### 1.3 データ品質
-- [ ] 解析収束の自動チェック
-- [ ] 健全モデルとの差分可視化
+- [x] **解析収束の自動チェック（バリデーションスクリプト）**
+- [x] **健全モデルの3D可視化（6枚の図）**
+- [ ] 健全モデルとの差分可視化（欠陥あり vs なし）
 - [ ] データセット統計量の記録
 
 ---
