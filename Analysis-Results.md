@@ -1,3 +1,5 @@
+[← Home](Home)
+
 # Analysis Results: H3 Type-S Fairing (Healthy Baseline)
 
 > **Simulation**: Analytical Structural Response (Simulated)

@@ -1,3 +1,5 @@
+[← Home](Home)
+
 # 欠陥生成とラベル付け — Defect Generation & Labeling
 
 > 最終更新: 2026-02-28

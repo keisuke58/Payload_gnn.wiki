@@ -1,3 +1,5 @@
+[← Home](Home)
+
 # H3 Fairing (Type-S) Validation Report
 
 > **Validation Status**: **CONSISTENT** (Theoretical vs Literature)

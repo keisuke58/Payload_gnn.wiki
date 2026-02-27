@@ -1,3 +1,5 @@
+[← Home](Home)
+
 # Architecture: H3 フェアリング GNN-SHM パイプライン
 
 ## 全体パイプライン

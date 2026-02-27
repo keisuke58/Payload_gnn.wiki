@@ -1,7 +1,31 @@
 # Project Wiki: JAXA H3 Rocket — CFRP Fairing SHM
 
-> **本プロジェクトの技術的根拠・背景情報を集約したドキュメント**
+> **本プロジェクトの技術的根拠・背景情報を集約したドキュメント**  
 > 最終更新: 2026-02-28
+
+---
+
+## クイックナビゲーション
+
+| カテゴリ | ページ |
+|----------|--------|
+| **概要** | [H3ロケット総覧](H3-Rocket-Overview), [フェアリング仕様](JAXA-Fairing-Specs) |
+| **技術** | [アーキテクチャ](Architecture), [ML戦略](ML-Strategy), [熱解析](Thermal-Analysis) |
+| **データ** | [データセット形式](Dataset-Format), [欠陥生成](Defect-Generation-and-Labeling), [生成状況](Dataset-Generation-Status) |
+| **事故分析** | [F8事故](F8-Accident-Analysis), [SHM文脈](SHM-Context) |
+| **研究** | [文献レビュー](Literature-Review), [ロードマップ](Roadmap), [研究レポート](Research-Report) |
+
+---
+
+## プロジェクトステータス (2026-02-28)
+
+| 項目 | 状態 |
+|------|------|
+| **FEM モデル** | ✅ H3 Type-S 整合 (Barrel + Ogive, 1/6 セクション) |
+| **熱荷重** | ✅ 初期 20°C、Step-1 外板 120°C 適用・検証済み |
+| **データセット** | 100 サンプル (32 サンプル: 変位・温度ともに正しく抽出済み) |
+| **GNN** | GCN / GAT / GIN / SAGE 4 種実装 |
+| **検証** | `scripts/verify_odb_thermal.py`, `scripts/verify_dataset_quality.py` |
 
 ---
 
@@ -199,11 +223,11 @@ H3 フェアリングの製造には 2 つの革新技術が導入された:
 
 **2D 断面 (R-z)**
 
-![Fairing 2D cross-section](figures/fairing_h3_check.png)
+![Fairing 2D cross-section](images/fairing_h3_check.png)
 
 **3D 表示 (1/6 セクション)**
 
-![Fairing 3D view](figures/fairing_3d.png)
+![Fairing 3D view](images/fairing_3d.png)
 
 可視化スクリプト:
 ```bash
@@ -259,6 +283,8 @@ JAXA H3 研究者が妥当と認める欠陥パラメータに基づく。詳細
 python src/generate_doe.py --n_samples 50 --output doe_phase1.json
 python src/run_batch.py --doe doe_phase1.json --output_dir dataset_output
 ```
+
+**データセット品質**: 熱パッチ適用・NT11 抽出により変位・温度が正しく記録される。検証: `python scripts/verify_dataset_quality.py`。詳細: [Dataset-Generation-Status](Dataset-Generation-Status)
 
 ---
 
@@ -454,7 +480,7 @@ GNNは非ユークリッドデータに対する強力なベースラインだ�
 | `FACE_T` | 1.0 mm | 推定 1.0–1.5 mm | ✅ 範囲内 |
 | `LAYUP` | [45/0/-45/90]s | QI (推定) | ✅ |
 
-### 7.2 荷重条件
+### 8.2 荷重条件
 
 | 荷重 | 値 | ソース |
 | :--- | :--- | :--- |
@@ -463,7 +489,7 @@ GNNは非ユークリッドデータに対する強力なベースラインだ�
 | **音響** | 147–148 dB (OASPL) | Epsilon/H3 推定 |
 | **温度場** | 外皮 100–200°C | JAXA文献値 |
 
-### 7.3 Epsilon データの代用根拠
+### 8.3 Epsilon データの代用根拠
 
 H3 User's Manual は非公開だが、環境荷重データは Epsilon Manual で代替可能:
 
@@ -475,7 +501,7 @@ H3 User's Manual は非公開だが、環境荷重データは Epsilon Manual �
 
 ---
 
-## 8. 参考文献・ソース
+## 9. 参考文献・ソース
 
 ### 公式ドキュメント
 
