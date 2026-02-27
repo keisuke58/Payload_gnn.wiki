@@ -1,46 +1,67 @@
-# JAXA Fairing Specs: Epsilon S 仕様・荷重環境
+# JAXA Fairing Specs: H3 ロケット フェアリング仕様
 
-## 1. プロジェクト対象: Epsilon S
+## 1. プロジェクト対象: H3 フェアリング
 
-Epsilon S（強化型イプシロン）を対象に選定。全段CFRP構造の「CFRPロケット」であり、SHMとの親和性が最も高い。
+### なぜ H3 か
 
-| 項目 | Epsilon S | H3（参考） |
-|------|-----------|-----------|
-| **コンセプト** | "Smart Rocket"（自律診断） | 高信頼性・低コスト |
-| **推進** | 固体燃料（高振動） | 液体(LE-9) + SRB-3 |
-| **フェアリング直径** | ~2.6 m | 5.2 m |
-| **フェアリング高さ** | ~9.2 m | 10.4-16.4 m |
-| **SHMシナジー** | 高: AI統合コンセプト | 中: コスト削減重点 |
+H3はJAXAの次世代基幹ロケット（今後30年運用）。フェアリングに**CFRP AFP スキン + Al-Honeycomb コア**を採用した**JAXA初の機体**。
 
-### 選定理由
-- 全段モーターケースがCFRP FW → 構造全体でSHMの需要
-- 固体ロケット故に音響環境が厳しい → 剥離検知が重要
-- 「Smart Rocket」コンセプトがGNN-SHMと合致
+**決定的根拠**:
 
-## 2. フェアリング構造仕様
+> Epsilon Users Manual p.17: *"The PLF employs the proven track record technology of H-IIA/B PLF. It has **aluminum-skin, aluminum-honeycomb-sandwich structure**."*
+>
+> KHI ANSWERS (H3): *「H3では**CFRPプリプレグ自動積層スキン/アルミハニカムサンドイッチパネル構造**とします」*
 
-| パラメータ | 値 | 備考 |
-|-----------|-----|------|
-| **直径** | 2.6 m (R=1300 mm) | Epsilon S 標準 |
-| **高さ** | ~9.2 m | 円筒部 + オジーブノーズ |
-| **構造** | CFRP / Al-Honeycomb Sandwich | 剛性 + 軽量 |
-| **外板材料** | Toray T1000G class CFRP | 高弾性率炭素繊維 |
-| **コア** | Al-5052 Honeycomb (HexWeb CR-III) | 3/16-5052-.001 |
-| **積層構成** | [45/0/-45/90]s (準等方性) | 8ply, 各0.15mm |
-| **外板厚** | 1.2 mm | 片面 |
-| **コア厚** | ~20 mm | — |
-| **総厚** | ~22.4 mm | 外板+コア+内板 |
-| **分離機構** | Notched Bolt（低衝撃） | KHI製 |
+| 観点 | Epsilon (= H-IIA/B 継承) | **H3 (本プロジェクト)** |
+|------|-------------------------|----------------------|
+| **スキン材** | Al 7075 (0.3-0.6 mm) | **CFRP AFP** (T1000クラス, ~1.2 mm) |
+| **コア材** | Al Honeycomb | Al Honeycomb |
+| **直径** | 2.6 m | **5.2 m** |
+| **ガイド波分散** | 等方性 | **異方性**（繊維配向依存） |
+| **CTE不整合** | ≈0 (Al同士) | **巨大** (CFRP: -0.3e-6 vs Al: 23e-6 /℃) |
+| **SHMニーズ** | 低（成熟40年） | **高**（新材料系、JAXA初CFRP PLF） |
+
+### Epsilon の活用方法
+
+H3 Users Manual は非公開のため、環境荷重データは Epsilon Manual で代替:
+- 音響: Epsilon 147 dB ≈ H3 推定 ~148 dB（同クラス）
+- 振動・衝撃: 両機とも Notched Bolt 分離、同等レベル
+- 熱: 両機ともフェアリング外皮 100-200℃
+
+## 2. H3 フェアリング構造仕様
+
+| パラメータ | 値 | ソース |
+|-----------|-----|--------|
+| **外径** | **5.2 m** (R=2600 mm) | JAXA公式 |
+| **全長** | 10.4 m (S) / 16.4 m (L) | JAXA公式 |
+| **構造** | CFRP / Al-Honeycomb Sandwich | KHI, JAXA |
+| **スキン材** | CFRP AFP (Toray T1000クラス) | KHI, 東レ |
+| **コア材** | Al 5052 Honeycomb | 推定 (H-IIA継承) |
+| **パネル総厚** | ~40 mm | KHI ANSWERS |
+| **スキン厚** | 推定 1.0-1.5 mm (8-12 ply) | 推定 |
+| **コア厚** | 推定 ~38 mm | 40mm - 両面スキン |
+| **積層構成** | 準等方性 [45/0/-45/90]s (推定) | 推定 |
+| **製造** | AFP + OoA (脱オートクレーブ) | KHI |
+| **製造者** | KHI (S/L型), Beyond Gravity (W型) | 公式 |
+| **分離機構** | Notched Bolt（低衝撃） | KHI |
 
 ### シミュレーションモデル
 
 ```
 モデル範囲: 1/6 円筒バレルセクション（60°弧）
-  半径: 2600 mm（H3寸法も対応可）
+  半径: 2600 mm
   高さ: 5000 mm（代表セクション）
   要素: S4RT (Shell) + C3D8RT (Solid)
-  メッシュ: ~80mm（Phase 1）→ 40mm → 20mm（高精細化予定）
+  メッシュ: ~80mm（Phase 1）
+  材料: CFRP T1000クラス + Al-5052 Honeycomb
 ```
+
+| パラメータ | 現行値 | H3推定値 | 状態 |
+|-----------|--------|----------|------|
+| `RADIUS` | 2600 mm | 2600 mm | OK |
+| `HEIGHT` | 5000 mm | セクション | OK |
+| `CORE_T` | 20 mm | ~38 mm | 要修正 |
+| `FACE_T` | 1.2 mm | 1.0-1.5 mm | 範囲内 |
 
 ## 3. 荷重環境
 
@@ -48,14 +69,11 @@ Epsilon S（強化型イプシロン）を対象に選定。全段CFRP構造の�
 
 | パラメータ | 値 |
 |-----------|-----|
-| **OASPL** | **147 dB** |
-| **RMS圧力** | ~4,500 Pa (0.0045 MPa) |
-| **内部レベル** | 135-140 dB（フェアリング減衰後） |
-| **帯域** | 100-1000 Hz（ピークエネルギー） |
+| **OASPL** | ~148 dB (推定) |
+| **RMS圧力** | ~5,000 Pa |
+| **帯域** | 100-1000 Hz |
 | **発生時期** | リフトオフ直後 |
-| **影響** | CFRPハニカムの剥離主原因（高サイクル疲労） |
-
-> Ref: JAXA Epsilon Users Manual
+| **影響** | CFRP/Al界面の剥離主原因 |
 
 ### 3.2 空力荷重 (Max Q)
 
@@ -63,56 +81,51 @@ Epsilon S（強化型イプシロン）を対象に選定。全段CFRP構造の�
 |-----------|-----|
 | **最大動圧** | 30-40 kPa |
 | **発生時期** | 打上後 ~60秒 |
-| **モデル化** | 外板に均一圧力 0.03 MPa |
 
 ### 3.3 分離衝撃
 
 | パラメータ | 値 |
 |-----------|-----|
-| **衝撃レベル** | <1,000 G（低衝撃システム） |
-| **モデル値** | 1,500 G（保守的） |
+| **衝撃レベル** | ~1,500 G |
 | **持続時間** | <10 ms |
-| **機構** | Notched Bolt + MDF |
+| **機構** | Notched Bolt (低衝撃) |
 
 ### 3.4 熱環境
 
 | パラメータ | 値 | 備考 |
 |-----------|-----|------|
 | **基準温度** | 25℃ | 打上前常温 |
-| **外板表面** | 100-200℃ | 空力加熱（遷音速～超音速） |
-| **内板表面** | ~50℃ | 内部空洞（遮蔽） |
-| **ノーズ先端** | >500℃ | アブレータ保護（モデル対象外） |
-| **CTE不整合** | CFRP vs Al | 界面せん断応力 → 剥離促進 |
+| **外板表面** | 100-200℃ | 空力加熱ピーク |
+| **内板表面** | ~50℃ | 遮蔽 |
+| **CTE不整合** | CFRP(-0.3e-6) vs Al(23e-6) /℃ | **H3固有の課題** |
 
-> Ref: Epsilon Users Manual, WIKI.md Section 2.4
+> Epsilon (Al/Al) ではCTE不整合≈0 → H3 (CFRP/Al) で初めて熱応力が剥離駆動力になる
 
-### 3.5 荷重の時系列
+### 荷重の時系列
 
 ```
 Time ──────────────────────────────────────────→
   0s          30s         60s         120s
   ├──────────┼───────────┼───────────┤
   │ Liftoff  │ Transonic │  Max Q    │ Fairing Sep
-  │          │           │           │
-  │ 147dB    │ Buffet    │ 30-40kPa  │ <1000G
+  │ ~148dB   │ Buffet    │ 30-40kPa  │ ~1500G
   │ Acoustic │ + Heating │ + 150℃    │ Shock
-  │          │  starts   │ peak heat │
   └──────────┴───────────┴───────────┘
 ```
 
 ## 4. 安全基準
 
 **JAXA-JMR-002** (Payload Safety Standard):
-- **安全率**: 構造解析に対して SF ≥ 1.4-1.5
-- **損傷許容**: "No Growth" 条件の立証が必要
-- **SHMの役割**: 定期NDI（非破壊検査）の代替可能性
+- 安全率 SF ≥ 1.4-1.5
+- 損傷許容: "No-Growth" 条件 → **CFRP接着構造に直接適用 → SHMが規格上も必要**
 
-## 5. 参考文献
+## 5. ソース
 
-| 文書 | 内容 |
-|------|------|
-| Epsilon Users Manual (PDF) | 環境条件・インタフェース仕様 |
-| JAXA-JMR-002E | ペイロード安全基準 |
-| JAXA-JMR-001C | システム安全基準 |
-| KHI Fairing Tech Desc | 製造・分離機構の技術説明 |
-| H3 Rocket Specs | H3仕様（比較参考） |
+| Source | Content |
+|--------|---------|
+| [JAXA H3 諸元](https://www.rocket.jaxa.jp/rocket/h3/system.html) | フェアリング型式 |
+| [JAXA H3 フェアリング](https://www.rocket.jaxa.jp/rocket/h3/faring.html) | CFRP/Al HC構造 |
+| [KHI H3](https://www.khi.co.jp/mobility/aero/space/h_3.html) | 製造担当 |
+| [KHI ANSWERS](https://answers.khi.co.jp/ja/mobility/20210806j-01/) | パネル厚~40mm, AFP/OoA |
+| [Epsilon Users Manual](JAXA_LIBRARY/EpsilonUsersManual_e.pdf) | 環境荷重データ (代替利用) |
+| JAXA-JMR-002E | 安全基準 |

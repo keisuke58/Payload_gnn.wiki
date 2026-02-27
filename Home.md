@@ -1,15 +1,15 @@
 # Payload Fairing GNN-SHM Wiki
 
-> **GNN + FEM によるペイロードフェアリング構造ヘルスモニタリング**
+> **GNN + FEM による JAXA H3 ロケット フェアリング構造ヘルスモニタリング**
 
-JAXA Epsilon S ロケットのCFRPハニカムサンドイッチフェアリングを対象に、Graph Neural Network (GNN) を用いた欠陥位置特定システムを開発するプロジェクトです。
+JAXA H3ロケットの**CFRPハニカムサンドイッチフェアリング**を対象に、Graph Neural Network (GNN) を用いた欠陥位置特定システムを開発するプロジェクトです。H3はJAXA初のCFRPスキンフェアリング採用機であり、CTE不整合による熱応力と音響疲労がデボンディングの主要駆動力です。
 
 ## プロジェクト概要
 
 | 項目 | 内容 |
 |------|------|
-| **対象構造** | Epsilon S ペイロードフェアリング（CFRP/Al-Honeycomb サンドイッチ） |
-| **検出対象** | Skin-Core Debonding（音響疲労・分離衝撃による剥離） |
+| **対象構造** | H3 ペイロードフェアリング（CFRP/Al-Honeycomb サンドイッチ, φ5.2m） |
+| **検出対象** | Skin-Core Debonding（CTE不整合熱応力 + 音響疲労 + 衝撃） |
 | **手法** | FEM (Abaqus) → グラフ変換 → GNN (GAT/GIN/GCN/SAGE) |
 | **入力** | 節点応力・温度・曲率・座標 → グラフ特徴量 |
 | **出力** | ノードレベル欠陥確率マップ |
@@ -19,7 +19,7 @@ JAXA Epsilon S ロケットのCFRPハニカムサンドイッチフェアリン�
 | ページ | 内容 |
 |--------|------|
 | [[Architecture]] | パイプライン構成・GNNアーキテクチャ・ファイル構成 |
-| [[JAXA-Fairing-Specs]] | Epsilon S フェアリング仕様・荷重環境・材料物性 |
+| [[JAXA-Fairing-Specs]] | H3 フェアリング仕様・荷重環境・材料物性 |
 | [[Thermal-Analysis]] | 熱解析統合（JAXA文献値 → Abaqus → GNN特徴量） |
 | [[Dataset-Format]] | CSV/グラフデータの仕様・特徴量定義 |
 | [[Roadmap]] | Phase 1〜6 ロードマップ・現在の進捗 |
@@ -38,16 +38,8 @@ Phase 6 ██░░░░░░░░░░░░ 15%   実運用（FastAPI ス
 ## クイックスタート
 
 ```bash
-# 依存関係インストール
 pip install -r requirements.txt
-
-# フルパイプライン実行
 bash scripts/run_pipeline.sh
-
-# Abaqusなしで既存データ使用
-bash scripts/run_pipeline.sh --skip-abaqus
-
-# 推論API
 MODEL_CHECKPOINT=runs/<run>/best_model.pt uvicorn src.predict_api:app --port 8000
 ```
 

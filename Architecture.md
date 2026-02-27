@@ -1,4 +1,4 @@
-# Architecture: パイプライン構成
+# Architecture: H3 フェアリング GNN-SHM パイプライン
 
 ## 全体パイプライン
 
