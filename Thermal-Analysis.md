@@ -18,25 +18,47 @@ JAXA文献値に基づく熱環境データをAbaqus FEMモデルに統合し、
 ## 熱環境パラメータ
 
 ```python
-T_REF          = 25.0   # ℃  基準温度（応力フリー）
-T_OUTER_SKIN   = 150.0  # ℃  外板表面ピーク
-T_INNER_SKIN   = 50.0   # ℃  内板表面
+TEMP_INITIAL   = 20.0   # ℃  初期温度（応力フリー）
+TEMP_INNER     = 20.0   # ℃  内板表面（均一）
+TEMP_CORE      = 70.0   # ℃  ハニカムコア（均一）
+# 外板: z 依存プロファイル 100–220°C (patch_inp_thermal.py)
 ```
 
 ### 温度分布
 
+外板温度は軸方向位置 z に依存する非均一分布（空力加熱モデル）:
+
 ```
-        R_OUTER (150℃)
-        ┃ Outer Skin ┃  ← 全ノード均一 T_OUTER
+        R_OUTER (100–220℃, z依存)
+        ┃ Outer Skin ┃  ← z依存: 基部100°C → ノーズ220°C
         ┃════════════┃
         ┃            ┃
-        ┃  Core      ┃  ← 外面: T_OUTER / 内面: T_INNER
-        ┃  (gradient)┃     動径位置で2分割
+        ┃  Core      ┃  ← 均一 70°C
         ┃            ┃
         ┃════════════┃
-        ┃ Inner Skin ┃  ← 全ノード均一 T_INNER
-        R_INNER (50℃)
+        ┃ Inner Skin ┃  ← 均一 20°C
+        R_INNER (20℃)
 ```
+
+### z 依存外板温度プロファイル (`patch_inp_thermal.py`)
+
+```python
+def t_outer_profile(z):
+    """Max Q 時の空力加熱モデル"""
+    if z <= 5000:   # Barrel 部
+        return 100.0 + 30.0 * (z / 5000)       # 100→130°C (線形)
+    else:            # Ogive 部
+        z_ogive = (z - 5000) / 5400
+        return 130.0 + 90.0 * z_ogive ** 1.5    # 130→220°C (非線形)
+```
+
+| 位置 | z (mm) | 外板温度 (°C) | 物理的根拠 |
+|------|--------|-------------|-----------|
+| 基部 | 0 | 100 | 機体接合部、適度な加熱 |
+| Barrel 中央 | 2500 | 115 | 緩やかな上昇 |
+| Ogive 遷移 | 5000 | 130 | Barrel/Ogive 境界 |
+| Ogive 中央 | 7500 | 160 | 加速度的上昇 |
+| ノーズ先端 | 10400 | 220 | 停滞点加熱 (stagnation) |
 
 ## CFRP 熱物性 (T300/914)
 
