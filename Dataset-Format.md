@@ -29,10 +29,10 @@ FEM (Abaqus) 出力の CSV 形式と PyTorch Geometric (PyG) の Data 形式を�
 | `s12` | float | MPa | せん断応力 σ₁₂ |
 | `dspss` / `smises` | float | MPa | von Mises 応力 |
 | `u_mag` | float | mm | 変位の大きさ √(ux²+uy²+uz²) |
-| `temp` | float | 20 ~ 220 ℃ | 節点温度（z依存プロファイル: 外板 100–220°C, 内板 20°C） |
+| `temp` | float | 25 ~ 150 ℃ | 節点温度 |
 | `thermal_smises` | float | ≥ 0 MPa | 熱応力 von Mises (ODB に含まれる場合) |
 | `le11`, `le22`, `le12` | float | — | ひずみ (LE, ODB に LE 出力時) |
-| `defect_label` | int | 0–7 | 0=healthy, 1=debonding, 2=fod, 3=impact, 4=delamination, 5=inner_debond, 6=thermal_progression, 7=acoustic_fatigue |
+| `defect_label` | int | 0 or 1 | 0=健全, 1=欠陥 |
 
 ### elements.csv
 
@@ -51,7 +51,7 @@ Data(
     x       = [N, 29],      # ノード特徴量
     edge_index = [2, E],     # エッジ接続 (無向グラフ)
     edge_attr  = [E, 5-6],   # エッジ特徴量
-    y       = [N],           # 欠陥ラベル (0–7, マルチクラス)
+    y       = [N],           # 欠陥ラベル (0/1)
     pos     = [N, 3],        # 座標 (x, y, z)
 )
 ```
@@ -126,10 +126,10 @@ x_norm = (x - mean) / std    # std < 1e-8 の場合 std=1.0
 
 | Split | 比率 | 用途 |
 |-------|------|------|
-| Train | 80% | 学習 |
-| Test | 20% | 最終評価 |
+| Train | 70% | 学習 |
+| Validation | 15% | ハイパーパラメータ選択・Early Stopping |
+| Test | 15% | 最終評価 |
 
-- デフォルトは **80/20** 分割（`prepare_ml_data.py` の `--test_ratio 0.2`）
 - 層化分割（欠陥タイプ・サイズのバランス確保）
 - OODテストセット: 未学習の欠陥サイズ・荷重条件
 

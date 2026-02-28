@@ -1,7 +1,7 @@
 # Project Wiki: JAXA H3 Rocket — CFRP Fairing SHM
 
 > **本プロジェクトの技術的根拠・背景情報を集約したドキュメント**  
-> 最終更新: 2026-02-28
+> 最終更新: 2026-03-01
 
 ---
 
@@ -34,7 +34,19 @@
 
 ---
 
-## データセット可視化 (New)
+## 34次元ノード特徴量 (New)
+
+GNNの入力となる34次元ノード特徴量の構成。詳細は [Node-Features](Node-Features) を参照。
+
+| 特徴量マップ | カテゴリ構成 |
+|------------|-----------|
+| ![Feature Map](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/node_features/01_feature_map.png) | ![Category](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/node_features/02_category_breakdown.png) |
+
+| 欠陥 vs 健全 | パイプライン |
+|------------|-----------|
+| ![Defect vs Healthy](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/node_features/03_defect_vs_healthy.png) | ![Pipeline](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/node_features/04_pipeline_flow.png) |
+
+## データセット可視化
 最新のデータセット (N=99) の分布状況。詳細は [Dataset-Generation-Status](Dataset-Generation-Status) を参照。
 
 | 空間分布 | 欠陥サイズ分布 |
@@ -405,19 +417,23 @@ python src/run_batch.py --doe doe_phase1.json --output_dir dataset_output
 | **物理整合性** | ブラックボックス | メッセージパッシング ≈ FEM剛性行列演算 |
 | **スケーラビリティ** | 解像度に依存 | ノード数に対して線形 |
 
-### 6.2 ノード特徴量設計 (28次元)
+### 6.2 ノード特徴量設計 (34次元)
+
+![34次元特徴量マップ](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/node_features/01_feature_map.png)
 
 | # | 特徴量 | 次元 | 物理的意味 |
 | :---: | :--- | :---: | :--- |
-| 1–3 | 座標 $(x, y, z)$ | 3 | 空間位置 |
-| 4–6 | 法線 $(n_x, n_y, n_z)$ | 3 | 曲面の向き、モード変換 |
-| 7–10 | 曲率 $(\kappa_1, \kappa_2, H, K)$ | 4 | 波の集束・発散 |
-| 11–14 | 変位 $(u_x, u_y, u_z, \|u\|)$ | 4 | 欠陥で局所増大 |
-| 15 | 温度 $T$ | 1 | 熱環境・CTE |
-| 16–20 | 応力 $(\sigma_{11}, \sigma_{22}, \sigma_{12}, \sigma_{Mises}, \sigma^{th}_{Mises})$ | 5 | 荷重伝達・熱応力 |
-| 21–23 | ひずみ $(LE_{11}, LE_{22}, LE_{12})$ | 3 | 損傷相関 |
+| 0–2 | 座標 (x, y, z) | 3 | 空間位置 |
+| 3–5 | 法線 (nx, ny, nz) | 3 | 曲面の向き、モード変換 |
+| 6–9 | 曲率 (k1, k2, H, K) | 4 | 波の集束・発散 |
+| 10–13 | 変位 (ux, uy, uz, u_mag) | 4 | 欠陥で局所増大 |
+| 14 | 温度 T | 1 | 熱環境・CTE |
+| 15–19 | 応力 (s11, s22, s12, smises, Sum_s) | 5 | 荷重伝達・主応力和 |
+| 20 | 熱応力 (thermal_smises) | 1 | CTE不整合応力 |
+| 21–23 | ひずみ (le11, le22, le12) | 3 | 損傷相関 |
 | 24–26 | 繊維配向 (周方向) | 3 | CFRP 異方性 |
-| 27–28 | 境界・荷重 flag | 2 | 境界効果 |
+| 27–31 | 積層角度 (0/45/-45/90, circ) | 5 | 積層構成・局所繊維方向 |
+| 32–33 | 境界・荷重 flag | 2 | 境界効果 |
 
 詳細: [Node-Features](Node-Features)
 
