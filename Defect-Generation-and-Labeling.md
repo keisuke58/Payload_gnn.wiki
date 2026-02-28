@@ -69,12 +69,87 @@ H3 フェアリング FEM データセットにおける**デボンディング�
 | `thermal_progression` | 10% | — |
 | `acoustic_fatigue` | 10% | fatigue_severity: 0.2–0.5 |
 
-### 2.4 サンプリング方法
+### 2.4 サンプリングアルゴリズム (`generate_doe.py`)
 
-- **θ, z**: Latin Hypercube Sampling (LHS) で一様にカバー
-- **radius**: 各階層内で一様乱数
-- **型割当**: シャッフルしてサイズ層に分散
-- **開口部除外**: 欠陥が開口部と重複する場合は拒絶サンプリングで再生成
+#### 全体フロー
+
+```
+入力: n_samples, defect_types, type_fractions, opening_params, seed
+  ↓
+1. Healthy baseline 生成 (n_healthy 個)
+  ↓
+2. 欠陥タイプ別サンプル数の算出 (TYPE_FRACTIONS × n_samples)
+  ↓
+3. サイズ階層別サンプル数の算出 (SIZE_TIERS × n_samples)
+  ↓
+4. LHS で (θ, z) 座標を n_samples 個生成
+  ↓
+5. 各階層内で半径 r を一様乱数で生成
+  ↓
+6. 型割当をシャッフルしてサイズ層に分散
+  ↓
+7. 型別パラメータ (stiffness_factor 等) を乱数で生成
+  ↓
+出力: doe_params.json
+```
+
+#### LHS + 拒絶サンプリング
+
+```python
+# scipy.stats.qmc.LatinHypercube(d=2, seed=seed)
+# 2次元 (θ, z) の空間を LHS で準ランダムに充填
+sampler = LatinHypercube(d=2, seed=seed)
+unit = sampler.random(n=batch_size)  # [0,1]² の準一様点
+
+# スケーリング
+theta = THETA_RANGE[0] + unit[:,0] * (THETA_RANGE[1] - THETA_RANGE[0])  # 5–55°
+z     = Z_RANGE[0]     + unit[:,1] * (Z_RANGE[1] - Z_RANGE[0])          # 800–4200 mm
+```
+
+**拒絶条件**: 開口部との重複判定
+```
+dist = sqrt(Δz² + arc²)    # arc = R × |Δθ|, R = 2600 mm
+reject if dist < r_defect + r_opening
+```
+
+最大 `n_samples × 20` 回試行。足りない場合は均一乱数でフォールバック。
+
+#### 型別パラメータの乱数生成
+
+型固有のパラメータは指定範囲内で一様乱数:
+```python
+TYPE_PARAM_RANGES = {
+    'fod':              {'stiffness_factor': (5.0, 20.0)},
+    'impact':           {'damage_ratio': (0.1, 0.5)},
+    'delamination':     {'delam_depth': (0.2, 0.8)},
+    'acoustic_fatigue': {'fatigue_severity': (0.2, 0.5)},
+}
+# debonding, inner_debond, thermal_progression は追加パラメータなし
+```
+
+#### 出力 JSON 構造
+
+```json
+{
+  "n_total": 100,
+  "n_healthy": 0,
+  "n_defective": 100,
+  "defect_types": ["debonding", "fod", ...],
+  "type_counts": {"debonding": 25, "fod": 15, ...},
+  "opening_params": {...},
+  "bounds": {
+    "theta_deg": [5.0, 55.0],
+    "z_center": [800.0, 4200.0],
+    "radius_tiers": [{"name": "Small", "min": 50, "max": 100, "frac": 0.25}, ...]
+  },
+  "samples": [
+    {"id": 0, "job_name": "H3_Debond_0000",
+     "defect_params": {"defect_type": "debonding", "theta_deg": 38.1, "z_center": 895.0, "radius": 72.5},
+     "size_tier": "Small"},
+    ...
+  ]
+}
+```
 
 #### 開口部定義
 
@@ -305,14 +380,151 @@ radius,17.0
 generate_doe.py          → doe_100.json (欠陥パラメータ)
        ↓
 run_batch.py             → 各サンプルごとに:
-       ├─ generate_fairing_dataset.py  (FEM モデル生成)
+       ├─ generate_fairing_dataset.py --no_run  (CAE: FEM モデル → INP 出力)
+       ├─ patch_inp_thermal.py                  (INP パッチ: 熱荷重挿入)
+       ├─ abaqus job=...                        (ソルバー実行)
        ├─ extract_odb_results.py --defect_json  (ODB → CSV + defect_label)
-       └─ metadata.csv 出力
+       └─ cleanup                               (中間ファイル削除)
        ↓
 build_graph.py           → PyG Data (y = defect_label)
 ```
 
-### 既存データへのラベル付与
+### 5.1 バッチ実行フロー詳細 (`run_batch.py`)
+
+各サンプルに対して以下の 5 ステップを逐次実行する:
+
+#### Step 1: CAE モデル生成
+```
+abaqus cae noGUI=generate_fairing_dataset.py -- \
+    --param_file defect_params_XXXX.json \
+    --job_name H3_Debond_XXXX \
+    --no_run                    ← INP のみ出力、ジョブ実行しない
+    --project_root /path/to/project
+```
+
+- `--no_run` フラグにより CAE は INP を出力して終了
+- `--gen_script simple|realistic` で生成スクリプトを切替
+  - `simple`: `generate_fairing_dataset.py`（3パート、開口部なし）
+  - `realistic`: `generate_realistic_dataset.py`（開口部+リングフレーム+Tie制約）
+- `--global_seed`, `--defect_seed` でメッシュサイズを上書き可能
+
+#### Step 2: INP パッチ + ジョブ実行
+```python
+# (a) 熱荷重パッチ
+python scripts/patch_inp_thermal.py Job-XXXX.inp
+
+# (b) Abaqus ソルバー実行
+abaqus job=Job-XXXX input=Job-XXXX.inp cpus=4
+```
+
+#### Step 3: ソルバー完了待機
+`.sta` ファイルをポーリングして完了を確認:
+
+| パラメータ | 値 | 説明 |
+|-----------|-----|------|
+| ポーリング間隔 | 5 秒 | `time.sleep(5)` |
+| タイムアウト | 7200 秒 (2h) | ファインメッシュ対応 |
+| 成功判定 | `COMPLETED SUCCESSFULLY` | .sta ファイル内文字列 |
+| 失敗判定 | `HAS NOT BEEN COMPLETED` / `ABORTED` | 即座に失敗扱い |
+
+#### Step 4: ODB 抽出（リトライ付き）
+
+ODB ファイルの準備完了を 3 段階で確認:
+1. **ODB 出現待機**: 最大 30 秒（1秒間隔）
+2. **ロックファイル解放**: `.lck` ファイルが消えるまで最大 60 秒
+3. **ファイルサイズ安定化**: サイズが 2 回連続で同じになるまで（0.5秒間隔）
+
+抽出は **最大 3 回リトライ**（15秒間隔）:
+```
+abaqus python extract_odb_results.py \
+    --odb /abs/path/Job-XXXX.odb \
+    --output /abs/path/sample_XXXX \
+    --defect_json /abs/path/defect_params_XXXX.json
+```
+
+#### Step 5: クリーンアップ
+
+| 削除対象 | 拡張子 |
+|---------|--------|
+| ソルバー出力 | `.dat`, `.msg`, `.com`, `.prt`, `.sim` |
+| 状態ファイル | `.sta`, `.lck` |
+| 中間ファイル | `.023`, `.mdl`, `.stt`, `.res` |
+| ODB | `.odb`（`--keep_odb` 未指定時） |
+| パラメータ | `defect_params_XXXX.json` |
+
+`--keep_inp` 指定時は INP を `sample_XXXX/model.inp` にコピー。
+
+#### バッチ制御オプション
+
+| オプション | 説明 |
+|-----------|------|
+| `--resume` / 自動スキップ | `nodes.csv` 存在時にスキップ |
+| `--force` | 既存サンプルを上書き再生成 |
+| `--start N --end M` | サンプル範囲指定 |
+| `--dry_run` | コマンド表示のみ |
+| `--strict` | 全物理量ゼロ時に抽出失敗扱い |
+
+### 5.2 ODB 抽出アルゴリズム (`extract_odb_results.py`)
+
+Abaqus Python 環境で実行。ODB ファイルからノード単位・要素単位のデータを CSV に変換。
+
+#### インスタンス選択
+1. `PART-OUTERSKIN-1` を探索
+2. 見つからない場合: 名前に `OUTER` を含むインスタンスにフォールバック
+3. それもない場合: 最初のインスタンスを使用
+
+#### ノードデータ抽出
+
+```
+ODB Frame (最終フレーム) から:
+  U (変位)         → getSubset(region=instance) → {nodeLabel: (ux,uy,uz)}
+  NT/NT11/TEMP     → getSubset(region=instance) → {nodeLabel: temperature}
+  S (応力)         → getSubset(region=instance, position=ELEMENT_NODAL)
+  LE (ひずみ)      → getSubset(region=instance, position=ELEMENT_NODAL)
+```
+
+**応力の平均化**: 応力は `ELEMENT_NODAL` 位置で取得し、同一ノードに隣接する複数の要素値を平均:
+```python
+# 各ノードに対して: s11_avg = Σ(s11_elem) / n_elements
+node_stress[nid] = [sum_s11, sum_s22, sum_s12, sum_mises, count]
+# → 最終的に count で割って平均
+```
+
+**S テンソルのインデックス**: シェル要素 `(S11, S22, S33, S12, S13, S23)` の場合:
+- `s11 = data[0]`, `s22 = data[1]`, `s12 = data[3]`（S33 をスキップ）
+- 3成分のみの場合: `s12 = data[2]`
+
+#### マルチクラス欠陥ラベル
+
+`--defect_json` で渡されたパラメータに基づきラベル付与:
+
+```python
+DEFECT_TYPE_MAP = {
+    'healthy': 0, 'debonding': 1, 'fod': 2, 'impact': 3,
+    'delamination': 4, 'inner_debond': 5,
+    'thermal_progression': 6, 'acoustic_fatigue': 7
+}
+```
+
+ノードが欠陥円内かの判定 → `defect_type` に応じた整数ラベル (1–7) を付与。
+
+#### 派生フィールド
+- `u_mag = sqrt(ux² + uy² + uz²)` — 変位の大きさ
+- `thermal_smises = smises` — 全荷重が熱荷重のため、熱 von Mises ≈ 全 von Mises
+
+#### --strict モード
+
+全 `ux, uy, uz` が 1e-12 未満かつ温度が 20°C 付近の場合、ODB に熱荷重が適用されていないと判断してエラー終了。
+
+#### 出力ファイル
+
+| ファイル | 内容 |
+|---------|------|
+| `nodes.csv` | 18列: node_id, x,y,z, ux,uy,uz, u_mag, temp, s11,s22,s12, smises, thermal_smises, le11,le22,le12, defect_label |
+| `elements.csv` | 7列: elem_id, elem_type, n1,n2,n3,n4, mises_avg |
+| `metadata.csv` | key-value: defect_type, defect_type_id, n_defect_nodes, n_total_nodes, instance, パラメータ |
+
+### 5.3 既存データへのラベル付与
 
 ```bash
 python scripts/add_defect_labels.py --doe doe_100.json --data_dir dataset_output

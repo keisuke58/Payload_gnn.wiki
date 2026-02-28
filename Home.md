@@ -25,7 +25,7 @@
 | 項目 | 状態 |
 |------|------|
 | **FEM モデル** | ✅ H3 Type-S 整合 (Barrel + Ogive, 1/6 セクション) |
-| **熱荷重** | ✅ 初期 20°C、Step-1 外板 120°C 適用・検証済み |
+| **熱荷重** | ✅ 初期 20°C、Step-1 外板 100–220°C (z依存プロファイル) 適用・検証済み |
 | **データセット** | ✅ 99/100 サンプル検証完了 (物理量正常), [詳細分布](Dataset-Generation-Status) |
 | **GNN** | ✅ GCN / GAT / GIN / SAGE 4 種実装・初回学習済 |
 | **計算環境** | CPU + **GPU 24GB × 4枚** |
@@ -287,9 +287,9 @@ JAXA H3 研究者が妥当と認める欠陥パラメータに基づく。詳細
 | 項目 | 仕様 |
 |------|------|
 | **界面** | 外スキン-コア (F8 PSS と類似) |
-| **サイズ階層** | Small 10–30 mm, Medium 30–80, Large 80–150, Critical 150–250 mm |
+| **サイズ階層** | Small 50–100 mm, Medium 100–150, Large 150–250, Critical 250–400 mm |
 | **位置** | θ 5–55°, z 800–4200 mm (Barrel) |
-| **割合** | Small 30%, Medium 40%, Large 25%, Critical 5% |
+| **割合** | Small 25%, Medium 40%, Large 30%, Critical 5% |
 
 ```bash
 python src/generate_doe.py --n_samples 50 --output doe_phase1.json

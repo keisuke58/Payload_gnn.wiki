@@ -93,14 +93,15 @@ def t_outer_profile(z):
 
 ## CTE不整合と熱応力
 
-CFRP横方向CTE (28e-6) と Al CTE (23e-6) の差:
+CFRP横方向CTE (28e-6) と Al CTE (23e-6) の差（代表温度 130°C で計算）:
 
 ```
-ΔαΔT ≈ (28 - 23) × 10⁻⁶ × (150 - 25) = 6.25 × 10⁻⁴
-σ_thermal ≈ E₂ × ΔαΔT ≈ 10,000 × 6.25e-4 ≈ 6.25 MPa
+ΔαΔT ≈ (28 - 23) × 10⁻⁶ × (130 - 20) = 5.50 × 10⁻⁴
+σ_thermal ≈ E₂ × ΔαΔT ≈ 10,000 × 5.50e-4 ≈ 5.50 MPa
 ```
 
-→ 界面に ~6 MPa のせん断応力が発生（物理的に妥当）
+→ 界面に ~5.5 MPa のせん断応力が発生（物理的に妥当）
+→ ノーズ先端 (220°C) では ΔαΔT ≈ 10⁻³、σ ≈ 10 MPa に増大
 
 ## Abaqus 実装
 
@@ -117,18 +118,39 @@ CFRP横方向CTE (28e-6) と Al CTE (23e-6) の差:
 ### 解析ステップ
 
 ```
-Initial  →  Thermal (CoupledTempDisp, Steady)  →  Load (Static)
-  T_REF      温度場適用 → 熱応力発生              機械荷重追加
-  25℃        NT, S, E, U, COORD 出力              S, E, U, NT, COORD 出力
+Initial  →  Step-1 (Static + Temperature patch)
+  T_INIT=20℃   patch_inp_thermal.py で *Temperature 挿入
+               → CTE不整合による熱応力発生
+               → S, U, NT, LE, COORD 出力
 ```
+
+> **注**: 現行は Coupled Temp-Disp ではなく Static ステップ + INP ポストパッチ方式。
+> `patch_inp_thermal.py` が *Temperature ブロックを INP に挿入し、ノードごとの温度を指定。
+
+### INP パッチ処理の詳細 (`patch_inp_thermal.py`)
+
+`generate_fairing_dataset.py` が `--no_run` で生成した INP ファイルに対し、4段階のパッチを適用:
+
+| ステージ | パッチ内容 | 挿入位置 |
+|---------|-----------|---------|
+| **1. 初期温度** | `*Initial Conditions, type=TEMPERATURE` — 全パート 20°C | `** MATERIALS` の直前 |
+| **2. LE 追加** | `*Element Output` に LE（ひずみ）を追加 | 既存の S 変数の後に挿入 |
+| **3. NT 追加** | `*Node Output` に NT（節点温度）を追加 | 既存の U, RF の後に挿入 |
+| **4. 温度荷重** | `*Temperature` ブロック — 外板ノードごとの z 依存温度 | `*Static` ブロックの直後 |
+
+**ステージ 4 の詳細**:
+1. INP 内の `*Instance` ブロックからノード座標をパース
+2. インスタンス名で分類: `OuterSkin` → z依存、`InnerSkin` → 20°C、`Core` → 70°C、`Frame` → 20°C
+3. 外板ノードごとに `Instance.NodeID, T(z)` を出力（数千行）
+4. **フォールバック**: ノードパースに失敗した場合は均一 120°C を適用
 
 ### Field Output
 
-Thermalステップ・Loadステップ両方で以下を出力:
+Step-1 で以下を出力（パッチ後）:
 - `S` — 応力テンソル
-- `E` — ひずみテンソル
+- `LE` — ひずみテンソル（パッチで追加）
 - `U` — 変位
-- `NT` — 節点温度
+- `NT` — 節点温度（パッチで追加）
 - `COORD` — 節点座標
 
 ## CSV出力 → GNN連携
@@ -143,7 +165,7 @@ Thermalステップ・Loadステップ両方で以下を出力:
 | dspss | Load step S | 応力マグニチュード |
 | **temperature** | **Thermal step NT** | **節点温度** |
 | **thermal_smises** | **Thermal step S (Mises)** | **熱応力のみのMises** |
-| defect_label | 外部入力 | 0=健全, 1=欠陥 |
+| defect_label | 外部入力 | 0–7 マルチクラス（0=healthy, 1–7=各欠陥タイプ） |
 
 ## GNN特徴量への統合
 
@@ -155,12 +177,12 @@ Thermalステップ・Loadステップ両方で以下を出力:
 
 ### 正規化
 
-Z-score正規化がfeature-wiseで適用されるため、温度(25-150℃)と応力(0-1000+ MPa)のスケール差は自動的に処理される。
+Z-score正規化がfeature-wiseで適用されるため、温度(20-220℃)と応力(0-1000+ MPa)のスケール差は自動的に処理される。
 
 ## 検証チェックリスト
 
-- [ ] Abaqus実行: 外板150℃、内板50℃、コア勾配を確認
-- [ ] CSV出力: temperature列(25-150℃), thermal_smises列(非負)
-- [ ] GNN入力: `data.x.shape` = (N, 18) or (N, 12)
+- [ ] Abaqus実行: 外板100-220℃ (z依存)、内板20℃、コア70℃を確認
+- [ ] CSV出力: temperature列(20-220℃), thermal_smises列(非負), defect_label列(0-7)
+- [ ] GNN入力: `data.x.shape` = (N, 34) or (N, 12)
 - [ ] 後方互換: 旧CSV → (N, 16) or (N, 10) のまま動作
 - [ ] 学習比較: 熱特徴量あり/なしでF1スコア比較
