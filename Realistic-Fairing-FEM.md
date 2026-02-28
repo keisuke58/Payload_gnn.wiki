@@ -119,78 +119,7 @@
 - 各開口周辺で応力集中が確認可能
 - 緑破線 = 開口境界（近似矩形パーティション）
 
-## 5. 3D Visualization (PyVista)
-
-### 5.1 Mesh Overview
-
-| Phase 1 (AccessDoor + 6 Frames) | Phase 2 (5 Openings + 4 Frames) |
-|:-:|:-:|
-| ![P1 Mesh](images/realistic_fairing_3d/01_mesh_overview_p1.png) | ![P2 Mesh](images/realistic_fairing_3d/02_mesh_overview_p2.png) |
-
-- 水色 = メッシュ面、シアン線 = リングフレーム位置、赤/青/緑円 = 開口マーカー
-- Phase 2 はバレル全域に 5 つの開口が確認可能
-
-### 5.2 von Mises Stress — 3D
-
-| Phase 1 | Phase 2 |
-|:-:|:-:|
-| ![P1 Stress](images/realistic_fairing_3d/03_stress_p1.png) | ![P2 Stress](images/realistic_fairing_3d/04_stress_p2.png) |
-
-- 開口縁で明確な応力集中（黄〜白帯）
-- 開口内部 (void) は黒 (smises ≈ 0)
-- Phase 2 は複数開口の相互作用で応力パターンがより複雑
-
-### 5.3 Displacement — 3D
-
-| Phase 1 | Phase 2 |
-|:-:|:-:|
-| ![P1 Disp](images/realistic_fairing_3d/05_disp_p1.png) | ![P2 Disp](images/realistic_fairing_3d/06_disp_p2.png) |
-
-- ノーズ先端で最大変位 (~30mm) — 熱膨張の累積効果
-- 底面固定 (y=0) → 先端自由のグラデーション
-
-### 5.4 Temperature — 3D
-
-| Phase 1 | Phase 2 |
-|:-:|:-:|
-| ![P1 Temp](images/realistic_fairing_3d/07_temp_p1.png) | ![P2 Temp](images/realistic_fairing_3d/08_temp_p2.png) |
-
-- 外皮 120°C (赤) / 開口部 void 0°C (青) のコントラスト
-- Phase 2 で 3 つの開口部 (AccessDoor / HVAC / RF) が青い矩形として明瞭に確認可能
-
-### 5.5 AccessDoor Detail — Mesh & Stress
-
-| Phase 1 | Phase 2 |
-|:-:|:-:|
-| ![P1 Detail](images/realistic_fairing_3d/09_detail_p1.png) | ![P2 Detail](images/realistic_fairing_3d/10_detail_p2.png) |
-
-- メッシュエッジ表示で要素分割が確認可能
-- 開口周辺の細密メッシュ (15mm seed) → 応力集中の精度確保
-- 開口角部で局所的な高応力 (黄〜白)
-
-### 5.6 Multi-View (Phase 2)
-
-| Stress 4-View | Displacement 4-View |
-|:-:|:-:|
-| ![MV Stress](images/realistic_fairing_3d/11_multiview_stress_p2.png) | ![MV Disp](images/realistic_fairing_3d/12_multiview_disp_p2.png) |
-
-### 5.7 Phase Comparison (Side-by-Side)
-
-![Stress Comparison](images/realistic_fairing_3d/13_comparison_stress.png)
-![Displacement Comparison](images/realistic_fairing_3d/14_comparison_disp.png)
-
-### 5.8 Deformed Shape (x50 Exaggeration)
-
-| Phase 1 | Phase 2 |
-|:-:|:-:|
-| ![P1 Deformed](images/realistic_fairing_3d/15_deformed_p1.png) | ![P2 Deformed](images/realistic_fairing_3d/16_deformed_p2.png) |
-
-- グレー半透明 = 変形前、カラー = 変形後 (50倍拡大)
-- 熱膨張による外方向への変形パターンが明瞭
-
----
-
-## 6. Physical Validation
+## 5. Physical Validation
 
 | チェック項目 | 結果 | 根拠 |
 |---|---|---|
@@ -200,7 +129,7 @@
 | 温度勾配 | Inner→Core→Outer 単調増加 | 熱伝達整合性 OK |
 | 最大応力レベル | ~94 MPa | CFRP T1000G 許容応力 (~700 MPa) の 13% → 安全 |
 
-## 7. Usage
+## 6. Usage
 
 ```bash
 # Phase 1: AccessDoor + 6 Ring Frames

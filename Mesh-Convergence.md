@@ -7,7 +7,7 @@
 
 ## 収束チェック結果
 
-![Mesh Convergence Check](images/mesh_convergence.png)
+![Mesh Convergence Check](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/mesh_convergence.png)
 
 ---
 
