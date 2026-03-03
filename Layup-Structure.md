@@ -18,7 +18,7 @@
 
 ## 3. 断面図
 
-![Layup Structure](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/layup_structure.png)
+![Layup Structure](images/layup_structure.png)
 
 ---
 

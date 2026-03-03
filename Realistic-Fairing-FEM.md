@@ -203,26 +203,26 @@
 ### 6.4 Visualization
 
 #### Displacement per Instance
-![Displacement per Instance](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/fem-validation/01_displacement_per_instance.png)
+![Displacement per Instance](images/fem-validation/01_displacement_per_instance.png)
 
 #### von Mises Stress per Instance
-![Stress per Instance](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/fem-validation/02_stress_per_instance.png)
+![Stress per Instance](images/fem-validation/02_stress_per_instance.png)
 
 #### Temperature Distribution
-![Temperature](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/fem-validation/03_temperature_distribution.png)
+![Temperature](images/fem-validation/03_temperature_distribution.png)
 
 #### InnerSkin Z-Profile Displacement
-![Z-Profile](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/fem-validation/04_z_profile_displacement.png)
+![Z-Profile](images/fem-validation/04_z_profile_displacement.png)
 
 - Step-1 (熱のみ): バレル領域は均一 (~2mm)、オジーブで 21mm まで増加（熱膨張累積）
 - Step-2 (熱+機械): バレル z=2500–4500mm で **80–92mm** のピーク — 差圧 5kPa による膨張
 - バレル/オジーブ境界 (z=5000mm) で急激な変位低下 → 差圧がバレルのみに適用されていることを確認
 
 #### Step-1 vs Step-2 Summary
-![Step Comparison](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/fem-validation/05_step_comparison_summary.png)
+![Step Comparison](images/fem-validation/05_step_comparison_summary.png)
 
 #### Ring Frame Response
-![Frame Response](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/fem-validation/06_frame_response.png)
+![Frame Response](images/fem-validation/06_frame_response.png)
 
 - フレーム応力は z=3000–4000mm (Frame-2〜4) で最大 → 差圧によるバレル膨張の拘束点
 - Frame-3 (z=3500) が Mises 最大 (187.8 MPa) — 最大変位領域に対応

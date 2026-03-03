@@ -21,15 +21,15 @@ Visual summary of the valid `dataset_output` (N=99).
 
 ### 1. Spatial Distribution
 Distribution of defects across the fairing surface (Theta vs Z).
-![Spatial Distribution](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/dataset_summary/01_spatial_distribution.png)
+![Spatial Distribution](images/dataset_summary/01_spatial_distribution.png)
 
 ### 2. Defect Size Distribution
 Histogram of defect radii.
-![Radius Distribution](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/dataset_summary/02_radius_distribution.png)
+![Radius Distribution](images/dataset_summary/02_radius_distribution.png)
 
 ### 3. Physical Response
 Correlation between defect size and maximum displacement magnitude.
-![Size vs Displacement](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/dataset_summary/03_size_vs_displacement.png)
+![Size vs Displacement](images/dataset_summary/03_size_vs_displacement.png)
 
 ## Quality Verification
 - **Displacement Check**: Verified > 0.001 mm for valid samples.

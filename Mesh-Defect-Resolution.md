@@ -43,14 +43,14 @@ Tier 4b: Boundary seed (4 mm) ─ パーティション境界 (margin=30mm) ← 
 
 ### 欠陥周辺メッシュ拡大図
 
-![Mesh Zoom](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/mesh_graph/01_mesh_zoom_sample0001.png)
+![Mesh Zoom](images/mesh_graph/01_mesh_zoom_sample0001.png)
 
 - 左: von Mises 応力 — 欠陥ゾーン (10mm seed) とグローバル (25mm seed) の密度差が明確
 - 右: 欠陥ラベル — 緑マーカーがパーティション境界内の欠陥ノード
 
 ### 欠陥あり vs 健全部の差分
 
-![Defect Diff](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/mesh_graph/02_defect_diff_sample0001.png)
+![Defect Diff](images/mesh_graph/02_defect_diff_sample0001.png)
 
 - 上段: 応力絶対値 / 応力アノマリ（健全部中央値との差分）
 - 下段: 変位絶対値 / 変位アノマリ
