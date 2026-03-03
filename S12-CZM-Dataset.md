@@ -110,7 +110,7 @@ doe_sector12_*.json
 
 ### Gamma Grid Search
 
-![Focal Loss γ Sensitivity](images/training/fig2_gamma_sensitivity.png)
+![Focal Loss γ Sensitivity](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/training/fig2_gamma_sensitivity.png)
 
 | γ | Best Val F1 |
 |---|-----------|
@@ -139,9 +139,9 @@ doe_sector12_*.json
 
 ### 5-Fold CV (DW=5, Residual ON)
 
-![5-Fold CV Training Curves](images/training/fig1_cv_training_curves.png)
+![5-Fold CV Training Curves](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/training/fig1_cv_training_curves.png)
 
-![5-Fold CV Box Plot](images/training/fig3_cv_boxplot.png)
+![5-Fold CV Box Plot](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/training/fig3_cv_boxplot.png)
 
 | Fold | F1 | Precision | Recall | AUC |
 |------|-----|-----------|--------|-----|
@@ -156,7 +156,7 @@ doe_sector12_*.json
 
 ### Confusion Matrix (Best Fold)
 
-![Confusion Matrix](images/training/fig4_confusion_matrix.png)
+![Confusion Matrix](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/training/fig4_confusion_matrix.png)
 
 - Healthy Precision: 99.9% — 偽陽性（誤報）が極めて少ない
 - **Defect Recall: 87.7%** (旧: 74.4%) — **+13.3pp 改善**
@@ -164,7 +164,7 @@ doe_sector12_*.json
 
 ### Defect Probability Map (Real-Scale Inference)
 
-![Defect Probability Map](images/training/fig5_defect_probability_map.png)
+![Defect Probability Map](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/training/fig5_defect_probability_map.png)
 
 1/12セクターを実寸スケール（Arc Length × Axial Position [mm]）で描画。大・中・小の欠陥サンプル3例を Predicted P(defect) と Ground Truth で比較。
 
@@ -180,7 +180,7 @@ doe_sector12_*.json
 
 ### ROC Curve
 
-![ROC Curve](images/training/fig6_roc_curve.png)
+![ROC Curve](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/training/fig6_roc_curve.png)
 
 ### 学習設定
 

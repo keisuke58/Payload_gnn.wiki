@@ -69,19 +69,19 @@
 ## 4. 3D 可視化 (30°セクタ)
 
 ### 4.1 変位分布 (u_mag)
-![GT 3D Displacement](images/gt_3d_displacement.png)
+![GT 3D Displacement](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/gt_3d_displacement.png)
 
 ### 4.2 温度分布
-![GT 3D Temperature](images/gt_3d_temperature.png)
+![GT 3D Temperature](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/gt_3d_temperature.png)
 
 ### 4.3 von Mises 応力
-![GT 3D Smises](images/gt_3d_smises.png)
+![GT 3D Smises](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/gt_3d_smises.png)
 
 ### 4.4 熱応力
-![GT 3D Thermal Smises](images/gt_3d_thermal_smises.png)
+![GT 3D Thermal Smises](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/gt_3d_thermal_smises.png)
 
 ### 4.5 GT vs Baseline ヒストグラム比較
-![GT vs Baseline](images/gt_vs_baseline_comparison.png)
+![GT vs Baseline](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/gt_vs_baseline_comparison.png)
 
 ---
 

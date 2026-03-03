@@ -43,7 +43,7 @@ python scripts/visualize_defect_validation.py --data dataset_multitype_100 --wik
 
 ### 3.1 物理量分布
 
-![Physics Distributions](images/defect_validation/01_physics_distributions.png)
+![Physics Distributions](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/defect_validation/01_physics_distributions.png)
 
 - 左上: von Mises 応力の分布（log スケール）
 - 右上: 変位の大きさ |u| の分布
@@ -52,31 +52,31 @@ python scripts/visualize_defect_validation.py --data dataset_multitype_100 --wik
 
 ### 3.2 欠陥ゾーン vs 健全ゾーン
 
-![Defect Contrast](images/defect_validation/02_defect_contrast.png)
+![Defect Contrast](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/defect_validation/02_defect_contrast.png)
 
 欠陥ゾーンと健全ゾーンの平均応力・変位の比較。対角線から外れるほど差異が大きい。
 
 ### 3.3 空間分布（サンプル例）
 
-![Spatial Field sample_0000](images/defect_validation/03_spatial_field_sample_0000.png)
+![Spatial Field sample_0000](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/defect_validation/03_spatial_field_sample_0000.png)
 
 1サンプルの展開図（θ-z）: 応力・変位・温度・欠陥ラベル。
 
 ### 3.4 欠陥タイプ別統計
 
-![Defect Type Stats](images/defect_validation/04_defect_type_stats.png)
+![Defect Type Stats](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/defect_validation/04_defect_type_stats.png)
 
 欠陥タイプごとのノード数・応力・変位の統計。
 
 ### 3.5 相関行列（欠陥ゾーンノード）
 
-![Correlation Heatmap](images/defect_validation/05_correlation_heatmap.png)
+![Correlation Heatmap](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/defect_validation/05_correlation_heatmap.png)
 
 応力・変位・温度の相関。欠陥ゾーンのノードのみで算出。
 
 ### 3.6 欠陥ノード比率（タイプ別）
 
-![Defect Ratio by Type](images/defect_validation/06_defect_ratio_by_type.png)
+![Defect Ratio by Type](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/defect_validation/06_defect_ratio_by_type.png)
 
 欠陥タイプごとのノードレベル欠陥比率（%）。クラス不均衡の可視化。
 

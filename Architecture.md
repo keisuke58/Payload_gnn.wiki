@@ -55,7 +55,7 @@ src/
 | Inner Skin | 8 plies | 1.0 mm | CFRP [45/0/-45/90]s (0.125 mm/ply) |
 | **合計** | **17層** | **40 mm** | |
 
-![Layup Structure](images/layup_structure.png)
+![Layup Structure](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/layup_structure.png)
 
 ```
      Outer Skin (S4RT)          CFRP [45/0/-45/90]s  1.0 mm (8 plies)
@@ -139,7 +139,7 @@ src/
 
 ### グラフ構造の可視化
 
-![Graph Structure](images/mesh_graph/03_graph_structure.png)
+![Graph Structure](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/mesh_graph/03_graph_structure.png)
 
 - 左: 全体グラフ（N=118K nodes, E=942K edges, 1% サンプル表示）— 開口部・フレーム位置の構造が見える
 - 中: 欠陥周辺ズーム — k-NN エッジ接続とノード密度の違い（欠陥ゾーン 10mm vs グローバル 25mm）
