@@ -27,7 +27,7 @@
 
 Abaqus FEM → ODB/CSV抽出 → グラフ構築 → GNN学習・推論 の全体フロー。
 
-![Pipeline](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_p1_pipeline.png)
+<img src="images/paper/fig_p1_pipeline.png" width="100%">
 
 - 34次元ノード特徴量の構成内訳を表示
 - 出力: Node-level P(defect)、Binary Label、Uncertainty、Localization
@@ -38,7 +38,7 @@ Abaqus FEM → ODB/CSV抽出 → グラフ構築 → GNN学習・推論 の全�
 
 200サンプルの欠陥サイズ・位置分布とクラス不均衡の可視化。
 
-![Dataset Overview](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_p6_dataset_overview.png)
+<img src="images/paper/fig_p6_dataset_overview.png" width="100%">
 
 - **(a)**: 欠陥サイズ分布（平均87ノード）
 - **(b)**: 欠陥中心位置の空間分布（セクター全体に均一）
@@ -51,7 +51,7 @@ Abaqus FEM → ODB/CSV抽出 → グラフ構築 → GNN学習・推論 の全�
 
 FEMメッシュ(S4R)からPyGグラフへの変換過程。3段階ズームで構造を表示。
 
-![Graph Structure](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_p7_graph_structure.png)
+<img src="images/paper/fig_p7_graph_structure.png" width="100%">
 
 - 全体図（15,206ノード、119Kエッジ）
 - 欠陥領域ズーム（赤=欠陥関連エッジ）
@@ -63,7 +63,7 @@ FEMメッシュ(S4R)からPyGグラフへの変換過程。3段階ズームで�
 
 欠陥サイズの異なる2サンプルのVon Mises応力・温度・変位場を比較。
 
-![FEM Fields](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_p8_fem_fields.png)
+<img src="images/paper/fig_p8_fem_fields.png" width="100%">
 
 - 上段: 欠陥が少ないサンプル
 - 下段: 欠陥が多いサンプル
@@ -77,7 +77,7 @@ FEMメッシュ(S4R)からPyGグラフへの変換過程。3段階ズームで�
 
 3つの代表的なサンプル（大型・中型・小型欠陥）について、Ground Truth → P(defect) → Binary Prediction → Error Analysis を並列表示。
 
-![Detection Showcase](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_a_detection_showcase.png)
+<img src="images/paper/fig_a_detection_showcase.png" width="100%">
 
 - **大型欠陥** (346 nodes): F1 = 0.971, Precision = 0.963, Recall = 0.980
 - **中型欠陥** (158 nodes): F1 = 0.957, Precision = 0.934, Recall = 0.981
@@ -90,7 +90,7 @@ FEMメッシュ(S4R)からPyGグラフへの変換過程。3段階ズームで�
 最高精度サンプル（F1=0.971）について、全体像とズーム領域を6パネルで表示。
 上段：全体図（GT / P(defect) / Uncertainty）、下段：欠陥領域ズーム。
 
-![Best Sample Detail](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_j_best_sample_detail.png)
+<img src="images/paper/fig_j_best_sample_detail.png" width="100%">
 
 - 緑の破線矩形がズーム領域
 - 下段(e): GT境界線（凸包）とP(defect)のオーバーレイ
@@ -102,7 +102,7 @@ FEMメッシュ(S4R)からPyGグラフへの変換過程。3段階ズームで�
 
 欠陥部分の拡大図。GT境界線（ConvexHull）とP(defect)ヒートマップのオーバーレイ。
 
-![Zoomed Defect](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_b_zoomed_defect.png)
+<img src="images/paper/fig_b_zoomed_defect.png" width="100%">
 
 ---
 
@@ -110,13 +110,22 @@ FEMメッシュ(S4R)からPyGグラフへの変換過程。3段階ズームで�
 
 1/12セクター円筒シェル上での欠陥分布を3次元で可視化。実寸比（`set_box_aspect`）で描画。
 
-![3D Fairing](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_c_3d_fairing.png)
+<img src="images/paper/fig_c_3d_fairing.png" width="100%">
 
 ### 視野角バリエーション
 
-| View A: 斜め (elev=20, azim=-65) | View B: 側面 (elev=10, azim=-80) | View C: 俯瞰 (elev=35, azim=-45) |
-|:---:|:---:|:---:|
-| ![View A](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_c_3d_fairing_view_A.png) | ![View B](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_c_3d_fairing_view_B.png) | ![View C](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_c_3d_fairing_view_C.png) |
+<table>
+<tr>
+<th>View A: 斜め (elev=20, azim=-65)</th>
+<th>View B: 側面 (elev=10, azim=-80)</th>
+<th>View C: 俯瞰 (elev=35, azim=-45)</th>
+</tr>
+<tr>
+<td><img src="images/paper/fig_c_3d_fairing_view_A.png" width="100%"></td>
+<td><img src="images/paper/fig_c_3d_fairing_view_B.png" width="100%"></td>
+<td><img src="images/paper/fig_c_3d_fairing_view_C.png" width="100%"></td>
+</tr>
+</table>
 
 ---
 
@@ -124,7 +133,7 @@ FEMメッシュ(S4R)からPyGグラフへの変換過程。3段階ズームで�
 
 全40バリデーションサンプルのF1スコアを降順で表示。
 
-![Per-Sample F1](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_h_per_sample_f1.png)
+<img src="images/paper/fig_h_per_sample_f1.png" width="100%">
 
 - Top-3: F1 = 0.971, 0.957, 0.956
 - Mean F1 = 0.801（F1=0のサンプル含む）
@@ -138,7 +147,7 @@ FEMメッシュ(S4R)からPyGグラフへの変換過程。3段階ズームで�
 
 欠陥のサイズ（ノード数）と検出性能（F1/Precision/Recall）の関係。
 
-![Size vs Performance](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_k_size_vs_performance.png)
+<img src="images/paper/fig_k_size_vs_performance.png" width="100%">
 
 - 大型欠陥ほど検出しやすい傾向（F1上昇トレンド）
 - 小型欠陥（<30ノード）でもF1 > 0.83を達成
@@ -149,7 +158,7 @@ FEMメッシュ(S4R)からPyGグラフへの変換過程。3段階ズームで�
 
 欠陥の位置特定精度（重心間距離）の評価。
 
-![Localization Accuracy](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_g_localization_accuracy.png)
+<img src="images/paper/fig_g_localization_accuracy.png" width="100%">
 
 - **(a)**: GT vs 予測の重心位置
 - **(b)**: 局在化誤差のヒストグラム（中央値 111.6 mm）
@@ -161,7 +170,7 @@ FEMメッシュ(S4R)からPyGグラフへの変換過程。3段階ズームで�
 
 全バリデーションサンプルを集約したFP/FNの空間分布と分類結果の内訳。
 
-![Error Analysis](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_i_error_analysis.png)
+<img src="images/paper/fig_i_error_analysis.png" width="100%">
 
 - **FP** (419ノード): フェアリング上下端に集中傾向
 - **FN** (442ノード): 欠陥境界付近に散在
@@ -173,7 +182,7 @@ FEMメッシュ(S4R)からPyGグラフへの変換過程。3段階ズームで�
 
 全バリデーションサンプルのノードのP(defect)ヒストグラム。健全ノードと欠陥ノードの分離度を示す。
 
-![Probability Distribution](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_e_probability_dist.png)
+<img src="images/paper/fig_e_probability_dist.png" width="100%">
 
 - 健全ノード: P(defect) ≈ 0 に集中（604,547ノード）
 - 欠陥ノード: P(defect) > 0.5 に分布（3,693ノード）
@@ -185,7 +194,7 @@ FEMメッシュ(S4R)からPyGグラフへの変換過程。3段階ズームで�
 
 分類閾値 t を連続的にスイープした際のF1/Precision/Recallの変化。
 
-![Threshold Sensitivity](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_p5_threshold_sensitivity.png)
+<img src="images/paper/fig_p5_threshold_sensitivity.png" width="100%">
 
 - 最適閾値: t=0.87 で F1=0.837
 - Recall重視なら低い閾値（t=0.3付近）でRecall>0.95
@@ -196,7 +205,7 @@ FEMメッシュ(S4R)からPyGグラフへの変換過程。3段階ズームで�
 
 予測確率の信頼度キャリブレーション（Reliability diagram）。
 
-![Calibration](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_p10_calibration.png)
+<img src="images/paper/fig_p10_calibration.png" width="100%">
 
 - **ECE = 0.0019** — 非常に良好なキャリブレーション
 - 健全ノードはP≈0、欠陥ノードはP≈1に集中
@@ -209,7 +218,7 @@ FEMメッシュ(S4R)からPyGグラフへの変換過程。3段階ズームで�
 
 GATの最終層のattention weightを抽出・可視化。モデルがどのノード/エッジに注目しているかを示す。
 
-![Attention](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_p2_attention.png)
+<img src="images/paper/fig_p2_attention.png" width="100%">
 
 - **(a)**: 全体のattentionヒートマップ — 欠陥付近で高い注目度
 - **(b)**: 健全/欠陥ノードのattention分布比較
@@ -221,7 +230,7 @@ GATの最終層のattention weightを抽出・可視化。モデルがどのノ�
 
 GNN最終層の埋め込みをt-SNEで2次元に射影。健全/欠陥ノードの分離を可視化。
 
-![t-SNE](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_p3_tsne.png)
+<img src="images/paper/fig_p3_tsne.png" width="100%">
 
 - **(a)**: ラベルで色分け — 欠陥ノードが明確にクラスタ化
 - **(b)**: P(defect)で色分け — 潜在空間上で連続的な確率勾配
@@ -232,7 +241,7 @@ GNN最終層の埋め込みをt-SNEで2次元に射影。健全/欠陥ノード�
 
 Gradient-basedの特徴量重要度。34次元の各特徴が欠陥検出にどれだけ寄与しているか。
 
-![Feature Importance](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_p4_feature_importance.png)
+<img src="images/paper/fig_p4_feature_importance.png" width="100%">
 
 - **Position & Geometry** (32.5%): 位置と曲率が最重要
 - **Stress** (26.9%): 応力場の変化が欠陥検出に大きく寄与
@@ -245,7 +254,7 @@ Gradient-basedの特徴量重要度。34次元の各特徴が欠陥検出にど�
 
 フェアリング表面のVon Mises応力・温度・変位分布。欠陥境界を緑線で表示。
 
-![Physical Fields](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_f_physical_fields.png)
+<img src="images/paper/fig_f_physical_fields.png" width="100%">
 
 - 欠陥部とその周辺で応力集中が確認される
 - GNNがこれらの物理量パターンから欠陥を学習していることを示唆
@@ -258,7 +267,7 @@ Gradient-basedの特徴量重要度。34次元の各特徴が欠陥検出にど�
 
 5モデルの予測の一致度と不確実性（分散）を可視化。
 
-![Ensemble Agreement](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_d_ensemble_agreement.png)
+<img src="images/paper/fig_d_ensemble_agreement.png" width="100%">
 
 - **(a)**: 予測不確実性 σ(P) — 欠陥境界付近で高い
 - **(b)**: 合意度（何モデルが defect と予測したか）
@@ -272,31 +281,31 @@ Gradient-basedの特徴量重要度。34次元の各特徴が欠陥検出にど�
 
 5-Fold CVの学習曲線（Val Loss, Val F1）。
 
-![Training Curves](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/training/fig1_cv_training_curves.png)
+<img src="images/training/fig1_cv_training_curves.png" width="100%">
 
 ---
 
 ## 2. Focal Loss γ感度分析
 
-![Gamma Sensitivity](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/training/fig2_gamma_sensitivity.png)
+<img src="images/training/fig2_gamma_sensitivity.png" width="100%">
 
 ---
 
 ## 3. 5-Fold CV Box Plot
 
-![CV Box Plot](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/training/fig3_cv_boxplot.png)
+<img src="images/training/fig3_cv_boxplot.png" width="100%">
 
 ---
 
 ## 4. 混同行列
 
-![Confusion Matrix](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/training/fig4_confusion_matrix.png)
+<img src="images/training/fig4_confusion_matrix.png" width="100%">
 
 ---
 
 ## 6. ROC曲線
 
-![ROC Curve](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/training/fig6_roc_curve.png)
+<img src="images/training/fig6_roc_curve.png" width="100%">
 
 ---
 
@@ -304,7 +313,7 @@ Gradient-basedの特徴量重要度。34次元の各特徴が欠陥検出にど�
 
 Focal Lossのγ値、5-Foldアンサンブル、Train/Valギャップの分析。
 
-![Architecture Comparison](https://raw.githubusercontent.com/keisuke58/Payload_gnn/main/wiki_repo/images/paper/fig_p9_architecture_comparison.png)
+<img src="images/paper/fig_p9_architecture_comparison.png" width="100%">
 
 - **(a)**: γ=1.0が最高F1=0.830
 - **(b)**: 5-Fold Ensembleの効果（F1=0.824）
